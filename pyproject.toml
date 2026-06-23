@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "containerization-assessment-agent"
+version = "0.1.0"
+description = "Assesses server workloads for containerization readiness from ADS-style discovery data."
+readme = "README.md"
+requires-python = ">=3.13"
+# The core library has ZERO third-party runtime dependencies — it relies
+# only on the Python standard library (csv, zipfile, json). This keeps the
+# scoring engine independently usable (Requirement 18.4).
+dependencies = []
+
+[project.optional-dependencies]
+# The subagent wrapper depends on the AWS Transform agent SDK. Installing the
+# package with the "subagent" extra pulls in the deployment-only dependency.
+subagent = [
+    "agent-builder-sdk-aws-transform>=1.0.2",
+]
+# Development / testing dependencies.
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.0",
+]
+
+[project.scripts]
+# Standalone CLI entry point that runs the pure core with no AWS deps.
+containerization-assess = "containerization_assessment.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["containerization_assessment*", "subagent*"]
+
+[tool.setuptools.package-data]
+subagent = ["prompts/*.md"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra"

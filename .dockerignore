@@ -1,0 +1,16 @@
+# Keep the build context lean. Note: do NOT exclude *.md broadly — the
+# subagent loads src/subagent/prompts/subagent_prompt.md at runtime.
+.venv/
+.git/
+.kiro/
+tests/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+requirements-dev.txt
+iam-roles.yaml
+sample_discovery.zip
+scripts/
+research.md
+Containerization Candidacy Scoring Frame.pdf

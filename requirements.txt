@@ -1,0 +1,17 @@
+# Runtime dependencies
+# ---------------------
+# The pure-Python core library (containerization_assessment) has ZERO
+# third-party runtime dependencies. It uses only the Python standard
+# library (csv, zipfile, json), which keeps the scoring engine
+# independently usable per Requirement 18.4. There is intentionally
+# nothing to install here for the core.
+#
+# The AWS Transform subagent wrapper (src/subagent) additionally requires
+# the agent SDK below for deployment. It is listed here for the wrapper
+# build but is NOT needed to run the core CLI:
+#   agent-builder-sdk-aws-transform>=1.0.2
+# The subagent acquires the discovery archive from an S3 location (s3:// URI)
+# via the assess_discovery_zip tool, so no additional upload dependency is needed.
+#
+# Development / test dependencies live in requirements-dev.txt:
+#   pytest, hypothesis

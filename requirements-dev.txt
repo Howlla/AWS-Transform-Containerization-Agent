@@ -1,0 +1,14 @@
+# Development / test dependencies
+# -------------------------------
+# Install into the project virtualenv to run the test suite:
+#   pip install -r requirements-dev.txt
+#
+# pytest    - test runner for unit and property-based tests
+# hypothesis - property-based testing library (each property test runs a
+#              minimum of 100 generated examples)
+pytest>=8.0
+hypothesis>=6.0
+
+# The subagent wrapper deployment dependency (already present in the
+# project virtualenv) — listed for completeness of the dev environment:
+# agent-builder-sdk-aws-transform>=1.0.2
